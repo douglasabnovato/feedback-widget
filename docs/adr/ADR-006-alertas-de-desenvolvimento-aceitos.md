@@ -64,7 +64,7 @@ Este adendo não está aceito. Aceitar um risco de segurança é decisão do res
 |---|---|---|---|---|
 | #13 | `glob` 7.2.3 (`server/package-lock.json`) | média | `jest` 29.7.0 → `@jest/core`, `@jest/reporters`, `jest-config`, `jest-runtime` e `babel-plugin-istanbul` → `test-exclude` | Só roda nos testes do `server`. `npm --prefix server ls glob --package-lock-only --omit=dev` dá `(empty)`, e no lockfile o pacote tem `"dev": true` |
 
-Não há versão corrigida ao alcance: a correção é a `glob` 14.0.6, e o Jest 30 ainda usa a `glob` 10, também na faixa vulnerável.
+Não há versão corrigida ao alcance: a correção é a `glob` 14.0.6, e o Jest 30 ainda usa a `glob` ^13.0.6, também na faixa vulnerável.
 
 ### Alternativa
 
