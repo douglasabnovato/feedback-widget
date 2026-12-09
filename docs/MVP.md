@@ -1,6 +1,6 @@
 # MVP — Feedback Widget
 
-**Nível:** Vitrine (N2), 12 critérios. Estado em 16/11/2026 (ciclo de 16/11/2026, PR feature → sprint #30). Revisto em 16/11/2026, 12h38 (alertas do Dependabot, PR #33), e às 15h08 (alerta de desenvolvimento aceito na ADR-006). Revisto em 18/11/2026: captura, contador e falha da captura testados no script único (#29), sem mudar a contagem. Revisto em 08/12/2026: o critério 9 volta a "Parcial" (#32), e o resumo passa de 9 para 8 de 12.
+**Nível:** Vitrine (N2), 12 critérios. Estado em 16/11/2026 (ciclo de 16/11/2026, PR feature → sprint #30). Revisto em 16/11/2026, 12h38 (alertas do Dependabot, PR #33), e às 15h08 (alerta de desenvolvimento aceito na ADR-006). Revisto em 18/11/2026: captura, contador e falha da captura testados no script único (#29), sem mudar a contagem. Revisto em 08/12/2026: o critério 9 volta a "Parcial" (#32), e o resumo passa de 9 para 8 de 12. Revisto em 09/12/2026: seção North Star com a métrica proposta, sem mudar a contagem (#37).
 
 **Resumo:** 8 de 12 aplicáveis atendidos
 
@@ -28,6 +28,14 @@
 **Por que "Finalizado: sim":** os critérios 3, 5 e 7 dependem do responsável (#3, #11, #15), com o rótulo `depende-do-responsavel`; a medição no site (#13) vem depois da #11. O 9 voltou a "Parcial" em 08/12/2026: o alerta #13 (`glob`, de desenvolvimento) está proposto no adendo da ADR-006 e espera o aceite do responsável, e o `effect` 3.21.0 do Prisma, achado no `npm audit --omit=dev`, ainda não foi decidido (#32).
 
 **Vercel:** diagnóstico de 16/11/2026 e passo a passo em `docs/DEPLOY.md` e na #11. Todo deploy do projeto `feedback-widget-lfke` falha antes do build, sem log público; pela documentação da Vercel, isso é pré-condição de configuração, não código.
+
+## North Star
+
+**Métrica proposta (#37, 09/12/2026):** feedbacks enviados com sucesso por semana na demo publicada. É o evento `enviar-feedback` do GoatCounter, que `FeedbackContentStep.tsx` registra só depois da resposta da API ao `POST /feedbacks`. Um envio com erro não conta (`widget.test.tsx` confere 1 evento no sucesso e nenhum no erro). O número é um piso: com o `count.js` do GoatCounter bloqueado no navegador (bloqueador de anúncios, por exemplo), o envio acontece e o evento não sai.
+
+**Por que esta:** a tarefa principal do produto é o visitante deixar um feedback, não só abrir a página. A métrica conta o fim do fluxo principal (critério 3) e é a mesma que a hipótese usa no "saberemos quando". Visitas à demo e a taxa (envios ÷ visitas) são métricas de apoio: mostram quanto se perde entre a visita e o envio, mas não onde, nem substituem a principal. Saber onde a pessoa desiste (abrir o widget, escolher o tipo) e separar a falta de interesse de uma API falhando (falhas de envio por semana) pede eventos novos no código, fora desta seção.
+
+**Valor de hoje:** ainda não há número. A conta do GoatCounter não existe (#15), e a demo publicada é o build de 2022, sem o código de medição (#11). O número, com a data e a fonte (o painel do GoatCounter, lido pelo responsável), entra aqui quando a #15 e a #11 forem resolvidas. A escolha da métrica também é revisável pelo responsável na #15.
 
 ## Histórico
 
