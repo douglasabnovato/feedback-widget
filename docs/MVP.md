@@ -33,7 +33,7 @@
 
 **Métrica proposta (#37, 09/12/2026):** feedbacks enviados com sucesso por semana na demo publicada. É o evento `enviar-feedback` do GoatCounter, que `FeedbackContentStep.tsx` registra só depois da resposta da API ao `POST /feedbacks`. Um envio com erro não conta.
 
-**Por que esta:** a tarefa principal do produto é o visitante deixar um feedback, não só abrir a página. A métrica conta o fim do fluxo principal (critério 3) e é a mesma que a hipótese usa no "saberemos quando". Visitas à demo e a taxa (envios ÷ visitas) são métricas de apoio: elas mostram onde a pessoa desiste, mas não substituem a principal.
+**Por que esta:** a tarefa principal do produto é o visitante deixar um feedback, não só abrir a página. A métrica conta o fim do fluxo principal (critério 3) e é a mesma que a hipótese usa no "saberemos quando". Visitas à demo e a taxa (envios ÷ visitas) são métricas de apoio: mostram quanto se perde entre a visita e o envio, mas não onde, nem substituem a principal. Saber onde a pessoa desiste (abrir o widget, escolher o tipo) e separar a falta de interesse de uma API falhando (falhas de envio por semana) pede eventos novos no código, fora desta seção.
 
 **Valor de hoje:** ainda não há número. A conta do GoatCounter não existe (#15), e a demo publicada é o build de 2022, sem o código de medição (#11). O número, com a data e a fonte (o painel do GoatCounter, lido pelo responsável), entra aqui quando a #15 e a #11 forem resolvidas. A escolha da métrica também é revisável pelo responsável na #15.
 
