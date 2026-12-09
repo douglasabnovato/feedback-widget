@@ -7,7 +7,13 @@ vi.mock("../lib/api", async () => {
   const actual = await vi.importActual<typeof import("../lib/api")>("../lib/api");
   return { ...actual, api: { post: vi.fn() } };
 });
+/* A North Star (docs/MVP.md) conta o evento "enviar-feedback" só no envio aceito pela API (R19 QA #40) */
+vi.mock("../lib/medicao", async () => {
+  const actual = await vi.importActual<typeof import("../lib/medicao")>("../lib/medicao");
+  return { ...actual, registrarEvento: vi.fn() };
+});
 const { api } = await import("../lib/api");
+const { registrarEvento } = await import("../lib/medicao");
 const { Widget } = await import("../components/Widget");
 
 beforeEach(() => {
@@ -30,6 +36,8 @@ describe("Widget", () => {
     await userEvent.click(screen.getByRole("button", { name: "Enviar feedback" }));
     expect(api.post).toHaveBeenCalledWith("/feedbacks", { type: "BUG", comment: "O botão salvar não funciona", screenshot: null });
     expect(await screen.findByText("Agradecemos o feedback!")).toBeTruthy();
+    expect(registrarEvento).toHaveBeenCalledTimes(1);
+    expect(registrarEvento).toHaveBeenCalledWith("enviar-feedback");
   });
 
   it("mostra o erro da API e mantém o texto digitado", async () => {
@@ -40,6 +48,8 @@ describe("Widget", () => {
     await userEvent.click(screen.getByRole("button", { name: "Enviar feedback" }));
     expect((await screen.findByRole("alert")).textContent).toMatch(/Muitos envios/);
     expect(field.value).toBe("Teste");
+    /* Envio com erro não conta na North Star */
+    expect(registrarEvento).not.toHaveBeenCalled();
   });
 
   it("não permite enviar comentário só com espaços", async () => {

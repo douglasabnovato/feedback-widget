@@ -31,7 +31,7 @@
 
 ## North Star
 
-**Métrica proposta (#37, 09/12/2026):** feedbacks enviados com sucesso por semana na demo publicada. É o evento `enviar-feedback` do GoatCounter, que `FeedbackContentStep.tsx` registra só depois da resposta da API ao `POST /feedbacks`. Um envio com erro não conta.
+**Métrica proposta (#37, 09/12/2026):** feedbacks enviados com sucesso por semana na demo publicada. É o evento `enviar-feedback` do GoatCounter, que `FeedbackContentStep.tsx` registra só depois da resposta da API ao `POST /feedbacks`. Um envio com erro não conta (`widget.test.tsx` confere 1 evento no sucesso e nenhum no erro). O número é um piso: com o `count.js` do GoatCounter bloqueado no navegador (bloqueador de anúncios, por exemplo), o envio acontece e o evento não sai.
 
 **Por que esta:** a tarefa principal do produto é o visitante deixar um feedback, não só abrir a página. A métrica conta o fim do fluxo principal (critério 3) e é a mesma que a hipótese usa no "saberemos quando". Visitas à demo e a taxa (envios ÷ visitas) são métricas de apoio: mostram quanto se perde entre a visita e o envio, mas não onde, nem substituem a principal. Saber onde a pessoa desiste (abrir o widget, escolher o tipo) e separar a falta de interesse de uma API falhando (falhas de envio por semana) pede eventos novos no código, fora desta seção.
 
