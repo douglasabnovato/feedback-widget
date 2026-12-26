@@ -4,7 +4,7 @@ Trechos que saíram do README em 25/12/2026, sem mudança no texto. O estado atu
 
 ## Estado e próximos passos (ciclo de 16/11/2026)
 
-**No ar:** https://nlw-8-impulse-nu.vercel.app/ respondeu 200 em 16/11/2026, mas é um build de 2022, de outro projeto da Vercel. O projeto novo (`feedback-widget-lfke`) falha em todo deploy antes do build, por configuração (#11). A API não está publicada (`/health` deu 404 em 16/11/2026, #3), então o envio pela demo falha. Critérios do MVP: 8 de 12 atendidos, Finalizado: sim ([docs/MVP.md](MVP.md), revisto em 09/12/2026). Três parciais dependem de conta ou painel. O 9 voltou a "Parcial" em 08/12/2026: o `deepmerge` foi retirado pelo GitHub, o `cross-spawn` (#12) foi corrigido na sprint, e faltam 2 decisões do responsável na #32: o aceite do `glob` (#13, adendo da [ADR-006](adr/ADR-006-alertas-de-desenvolvimento-aceitos.md)) e o `effect` do Prisma.
+**No ar:** https://nlw-8-impulse-nu.vercel.app/ respondeu 200 em 16/11/2026, mas é um build de 2022, de outro projeto da Vercel. O projeto novo (`feedback-widget-lfke`) falha em todo deploy antes do build, por configuração (#11). A API não está publicada (`/health` deu 404 em 16/11/2026, #3), então o envio pela demo falha. Critérios do MVP: 8 de 12 atendidos, Finalizado: sim ([docs/MVP.md](MVP.md), revisto em 09/12/2026). Três parciais dependem de conta ou painel. O 9 está "Parcial" desde 08/12/2026 e espera a decisão do responsável sobre o `effect` do Prisma (#32). O lock desta versão corrige os 14 alertas abertos do Dependabot em 26/12/2026.
 
 **O que foi feito neste ciclo** (PR #30)
 - Teste de ponta a ponta da demo com a API real (job `e2e` no CI): envio com captura de tela, POST pelo navegador e axe na página, no diálogo e na confirmação.
@@ -21,7 +21,7 @@ Trechos que saíram do README em 25/12/2026, sem mudança no texto. O estado atu
 - #11 Corrigir o deploy da Vercel (responsável; passo a passo na issue).
 - #15 Conferir as visitas no painel do GoatCounter; a conta responde desde 25/12 (responsável).
 - #26 Ligar os alertas do Dependabot (ligados pelo responsável em 16/11/2026; falta fechar a issue).
-- #32 Os alertas do Dependabot que restam: o aceite do `glob` (#13, via Jest; a alternativa é trocar o Jest pelo Vitest) e o `effect` do Prisma, que o `npm audit --omit=dev` acusa (decisões do responsável).
+- #32 O `effect` do Prisma, que o `npm audit --omit=dev` acusa no `server` (decisão do responsável). O alerta #13 (`glob`) foi retirado pelo GitHub.
 - #27 Exigir o job `e2e` na proteção da `main` (responsável).
 - #13 Medir LCP e acessibilidade da demo publicada, depois da #11.
 - #25 Validar com uma pessoa de fora.
