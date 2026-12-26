@@ -2,9 +2,11 @@
 	🚧 Feedback Widget 🚀
 </h3> 
 
-<h1 align="center">
-    <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/template-1-completo.jpg" />
-</h1>
+<p align="center">
+  <img alt="Página do Feedget no computador: o título, as três etapas de uso, a linha de código para instalar e o botão roxo no canto da tela" src="./docs/imagens/tela-computador-2026-12-26.png" width="620">
+  <img alt="A mesma página no celular, com as etapas empilhadas e o botão roxo no canto" src="./docs/imagens/tela-celular-2026-12-26.png" width="190">
+</p>
+<p align="center"><sub>Capturas de 26/12/2026, da versão deste README rodando no computador, em 1366 px e 375 px.</sub></p>
 
 Desafios da trilha Impulse 💜 da NLW 8 Return da Rocketseat.
 
