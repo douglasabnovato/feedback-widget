@@ -39,6 +39,8 @@
 
 ## Histórico
 
+- 25/12/2026 (na branch, ainda fora da `main`): `axios` 1.23.0, `ws` 8.23.4 e `semver` 7.8.6 e 6.3.2 no lock, só com `npm audit fix --package-lock-only`. `web`: 0 em `--omit=dev`; resta o `parse5` 7, só nos testes. `server`: resta o `effect` do Prisma (#38). O critério 9 segue Parcial. README com os ciclos antigos em `HISTORICO.md`.
+
 Tabelas e revisões anteriores, mantidas como registro. O estado vale só na tabela do topo.
 
 ### Revisão de 09/12/2026 (auditoria do MVP contra o código)

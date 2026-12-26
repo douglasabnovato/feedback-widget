@@ -8,36 +8,9 @@
 
 Desafios da trilha Impulse 💜 da NLW 8 Return da Rocketseat.
 
-## Estado e próximos passos (ciclo de 16/11/2026)
+> **A versão atual ainda não está no ar.** O endereço https://nlw-8-impulse-nu.vercel.app/ mostra uma versão antiga, de 2022. Para ver a atual, rode no computador.
 
-**No ar:** https://nlw-8-impulse-nu.vercel.app/ respondeu 200 em 16/11/2026, mas é um build de 2022, de outro projeto da Vercel. O projeto novo (`feedback-widget-lfke`) falha em todo deploy antes do build, por configuração (#11). A API não está publicada (`/health` deu 404 em 16/11/2026, #3), então o envio pela demo falha. Critérios do MVP: 8 de 12 atendidos, Finalizado: sim ([docs/MVP.md](docs/MVP.md), revisto em 09/12/2026). Três parciais dependem de conta ou painel. O 9 voltou a "Parcial" em 08/12/2026: o `deepmerge` foi retirado pelo GitHub, o `cross-spawn` (#12) foi corrigido na sprint, e faltam 2 decisões do responsável na #32: o aceite do `glob` (#13, adendo da [ADR-006](docs/adr/ADR-006-alertas-de-desenvolvimento-aceitos.md)) e o `effect` do Prisma.
-
-**O que foi feito neste ciclo** (PR #30)
-- Teste de ponta a ponta da demo com a API real (job `e2e` no CI): envio com captura de tela, POST pelo navegador e axe na página, no diálogo e na confirmação.
-- O axe achou contraste baixo no hover de "Enviar feedback" (3,5:1); agora é 6:1.
-- Contador de caracteres do comentário (limite de 1000, o mesmo da API), anunciado ao leitor de tela depois de uma pausa.
-- Falha da captura de tela vira aviso, e o envio segue sem ela.
-- Dependências de produção em dia no patch e no minor (express, nodemailer, axios); `npm audit --omit=dev` com 0 vulnerabilidades.
-- Critério 9 revisto: fica "Parcial" enquanto os alertas do Dependabot estiverem desligados (#26).
-- Diagnóstico da Vercel e passo a passo em [`docs/DEPLOY.md`](docs/DEPLOY.md).
-- Ciclos anteriores: diálogo acessível e teclado (PR #22), medição sem cookie e `main` protegida (PR #23 e #24).
-
-**O que queremos fazer**
-- #3 Publicar a API e a demo no Render, com banco no Neon (responsável; Blueprint pronto).
-- #11 Corrigir o deploy da Vercel (responsável; passo a passo na issue).
-- #15 Criar a conta do GoatCounter (responsável).
-- #26 Ligar os alertas do Dependabot (ligados pelo responsável em 16/11/2026; falta fechar a issue).
-- #32 Os alertas do Dependabot que restam: o aceite do `glob` (#13, via Jest; a alternativa é trocar o Jest pelo Vitest) e o `effect` do Prisma, que o `npm audit --omit=dev` acusa (decisões do responsável).
-- #27 Exigir o job `e2e` na proteção da `main` (responsável).
-- #13 Medir LCP e acessibilidade da demo publicada, depois da #11.
-- #25 Validar com uma pessoa de fora.
-- #28 Atualizar as dependências de versão maior.
-- #29 Testar captura e contador no script único.
-
-**Onde está a documentação**
-- Estado dos critérios: [`docs/MVP.md`](docs/MVP.md)
-- Plano do ciclo: [`docs/PLANO-DE-ACAO.md`](docs/PLANO-DE-ACAO.md)
-- Publicação: [`docs/DEPLOY.md`](docs/DEPLOY.md)
+Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/feedback-widget/issues). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md).
 
 ### ✅ Estado atual (v2)
 
@@ -47,8 +20,8 @@ Desafios da trilha Impulse 💜 da NLW 8 Return da Rocketseat.
 - 43 testes (10 Jest na API, 20 Vitest no web, 10 Playwright do script único e 3 Playwright do fluxo da demo com a API real).
 
 ```sh
-cd server && cp .env.example .env && npm install && npx prisma generate && npm run dev   # :3333
-cd web && cp .env.example .env && npm install && npm run dev                           # :5173
+cd server && cp .env.example .env && npm ci && npx prisma generate && npm run dev   # :3333
+cd web && cp .env.example .env && npm ci && npm run dev                           # :5173
 ```
 
 Testes: `cd server && npm test`; `cd web && npm test`; `npm run build:widget && npm run test:widget` (script único); `npm run test:e2e` (sobe a API e a demo sozinho, nas portas 3391 e 4391). Os dois últimos pedem `npx playwright install chromium` uma vez; o `test:e2e` também pede `npm ci && npx prisma generate` em `server`, porque sobe a API com `tsx`.
@@ -165,21 +138,6 @@ Documentação: [docs/ANALISE.md](docs/ANALISE.md) · [docs/ARQUITETURA.md](docs
 
 - texto da aplicação em inglês
 
-### 💻 Próximo passo
-
-- fazer o translate da aplicação: português inglês
-- responsividade de forma fluída
-- tema dark e light
-- melhorar o html do e-mail
-- dashboard dos feedbacks com autenticação usando firebase/oAuth
-- validação de campos e erros
-
 ---  
 
 Feito com ❤️ por Douglas A B Novato 👋🏽 [Entre em contato!](https://www.linkedin.com/in/douglasabnovato/)
-
-## Próximos passos do responsável
-
-- Ler a mensagem de erro do deploy na Vercel e conferir o Root Directory (`web`), passo a passo na #11.
-- Publicar a API e a demo com o `render.yaml` (#3).
-- Criar a conta do GoatCounter (#15), ligar os alertas do Dependabot (#26) e exigir o job `e2e` na `main` (#27).
