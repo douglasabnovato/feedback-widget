@@ -19,7 +19,7 @@ Trechos que saíram do README em 25/12/2026, sem mudança no texto. O estado atu
 **O que queremos fazer**
 - #3 Publicar a API e a demo no Render, com banco no Neon (responsável; Blueprint pronto).
 - #11 Corrigir o deploy da Vercel (responsável; passo a passo na issue).
-- #15 Criar a conta do GoatCounter (responsável).
+- #15 Conferir as visitas no painel do GoatCounter; a conta responde desde 25/12 (responsável).
 - #26 Ligar os alertas do Dependabot (ligados pelo responsável em 16/11/2026; falta fechar a issue).
 - #32 Os alertas do Dependabot que restam: o aceite do `glob` (#13, via Jest; a alternativa é trocar o Jest pelo Vitest) e o `effect` do Prisma, que o `npm audit --omit=dev` acusa (decisões do responsável).
 - #27 Exigir o job `e2e` na proteção da `main` (responsável).
