@@ -4,7 +4,7 @@
 
 **Resumo:** 8 de 12 aplicáveis atendidos
 
-**Finalizado:** sim — os 4 parciais dependem do responsável. O 3, o 5 e o 7 têm issue `depende-do-responsavel`: API no Render (#3), Vercel (#11) e GoatCounter (#15); depois, medir no site (#13). O 9 está "Parcial" desde 08/12/2026 e espera a decisão dele na #32 sobre o `effect` do Prisma. O lock desta versão corrige os 14 alertas abertos do Dependabot em 26/12/2026, e o #13 (`glob`) foi retirado pelo GitHub. A #32 ainda não tem o rótulo `depende-do-responsavel`.
+**Finalizado:** não — os 4 parciais dependem do responsável, mas a issue do 9 (#32) não tem o rótulo `depende-do-responsavel`, que esta regra pede. O 3, o 5 e o 7 têm issue `depende-do-responsavel`: API no Render (#3), Vercel (#11) e GoatCounter (#15); depois, medir no site (#13). O 9 está "Parcial" desde 08/12/2026 e espera a decisão dele na #32 sobre o `effect` do Prisma. O lock desta versão corrige os 14 alertas abertos do Dependabot em 26/12/2026, e o #13 (`glob`) foi retirado pelo GitHub. Com o rótulo na #32, o Finalizado volta a "sim".
 
 **Hipótese:** acreditamos que quem vê o widget na demo envia um feedback sozinho em menos de 1 minuto (meta decidida no ciclo de 10/11/2026, D1, revisável pelo responsável na #15). **Saberemos quando** a pessoa de fora da #25 concluir o envio na demo publicada em menos de 1 minuto e o painel do GoatCounter (#15) mostrar, na primeira semana, visitas à demo e eventos `enviar-feedback`.
 
@@ -25,7 +25,7 @@
 
 **Atendidos:** 1, 2, 4, 6, 8, 10, 11 e 12. **Parciais:** 3, 5, 7 e 9.
 
-**Por que "Finalizado: sim":** os critérios 3, 5 e 7 dependem do responsável (#3, #11, #15), com o rótulo `depende-do-responsavel`; a medição no site (#13) vem depois da #11. O 9 voltou a "Parcial" em 08/12/2026: o alerta #13 (`glob`, de desenvolvimento) está proposto no adendo da ADR-006 e espera o aceite do responsável, e o `effect` 3.21.0 do Prisma, achado no `npm audit --omit=dev`, ainda não foi decidido (#32).
+**Por que "Finalizado: não":** falta o rótulo `depende-do-responsavel` na #32, do critério 9. Os critérios 3, 5 e 7 dependem do responsável (#3, #11, #15), com o rótulo `depende-do-responsavel`; a medição no site (#13) vem depois da #11. O 9 voltou a "Parcial" em 08/12/2026: o `effect` 3.21.0 do Prisma, achado no `npm audit --omit=dev`, ainda não foi decidido (#32). O alerta #13 (`glob`) não pede mais aceite: o GitHub o retirou.
 
 **Vercel:** diagnóstico de 16/11/2026 e passo a passo em `docs/DEPLOY.md` e na #11. Todo deploy do projeto `feedback-widget-lfke` falha antes do build, sem log público; pela documentação da Vercel, isso é pré-condição de configuração, não código.
 
@@ -39,7 +39,7 @@
 
 ## Histórico
 
-- 26/12/2026: o lock desta versão corrige os 14 alertas abertos, e o #13 foi retirado pelo GitHub. O critério 9 segue Parcial só pelo `effect` do Prisma (#32).
+- 26/12/2026: o lock desta versão corrige os 14 alertas abertos, e o #13 foi retirado pelo GitHub. O critério 9 segue Parcial só pelo `effect` do Prisma (#32). Finalizado: sim → não, porque a #32 não tem o rótulo `depende-do-responsavel`.
 - 25/12/2026 (na branch, ainda fora da `main`): `axios` 1.23.0, `ws` 8.23.4 e `semver` 7.8.6 e 6.3.2 no lock, só com `npm audit fix --package-lock-only`. `web`: 0 em `--omit=dev`; resta o `parse5` 7, só nos testes. `server`: resta o `effect` do Prisma (#38). O critério 9 segue Parcial. README com os ciclos antigos em `HISTORICO.md`.
 
 Tabelas e revisões anteriores, mantidas como registro. O estado vale só na tabela do topo.

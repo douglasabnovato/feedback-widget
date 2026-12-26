@@ -4,7 +4,7 @@ Trechos que saíram do README em 25/12/2026, sem mudança no texto. O estado atu
 
 ## Estado e próximos passos (ciclo de 16/11/2026)
 
-**No ar:** https://nlw-8-impulse-nu.vercel.app/ respondeu 200 em 16/11/2026, mas é um build de 2022, de outro projeto da Vercel. O projeto novo (`feedback-widget-lfke`) falha em todo deploy antes do build, por configuração (#11). A API não está publicada (`/health` deu 404 em 16/11/2026, #3), então o envio pela demo falha. Critérios do MVP: 8 de 12 atendidos, Finalizado: sim ([docs/MVP.md](MVP.md), revisto em 09/12/2026). Três parciais dependem de conta ou painel. O 9 está "Parcial" desde 08/12/2026 e espera a decisão do responsável sobre o `effect` do Prisma (#32). O lock desta versão corrige os 14 alertas abertos do Dependabot em 26/12/2026.
+**No ar:** https://nlw-8-impulse-nu.vercel.app/ respondeu 200 em 16/11/2026, mas é um build de 2022, de outro projeto da Vercel. O projeto novo (`feedback-widget-lfke`) falha em todo deploy antes do build, por configuração (#11). A API não está publicada (`/health` deu 404 em 16/11/2026, #3), então o envio pela demo falha. Critérios do MVP: 8 de 12 atendidos, Finalizado: não ([docs/MVP.md](MVP.md), revisto em 09/12/2026). Três parciais dependem de conta ou painel. O Finalizado volta a "sim" quando a #32 tiver o rótulo `depende-do-responsavel`. O 9 está "Parcial" desde 08/12/2026 e espera a decisão do responsável sobre o `effect` do Prisma (#32). O lock desta versão corrige os 14 alertas abertos do Dependabot em 26/12/2026.
 
 **O que foi feito neste ciclo** (PR #30)
 - Teste de ponta a ponta da demo com a API real (job `e2e` no CI): envio com captura de tela, POST pelo navegador e axe na página, no diálogo e na confirmação.
