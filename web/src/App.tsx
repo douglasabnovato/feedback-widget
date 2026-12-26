@@ -56,9 +56,11 @@ export default function App() {
         </pre>
       </main>
 
-      {/* Preso à tela, como no script único: a página pode rolar e o botão continua no canto. */}
-      <div className="fixed inset-x-0 bottom-0 z-10">
-        <Widget />
+      {/* Preso à tela, como no script único: a página pode rolar e o botão continua no canto. A faixa não recebe toque: só o widget. */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-10">
+        <div className="pointer-events-auto">
+          <Widget />
+        </div>
       </div>
     </>
   );
