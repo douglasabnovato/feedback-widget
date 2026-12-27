@@ -50,9 +50,9 @@ Colocar no ar, sem custo, um widget React que envia feedbacks com captura de tel
 | Vercel (API) + Railway (banco), como no original | O Railway não tem mais plano gratuito permanente e a API em função serverless exigiria reescrever a entrada |
 | PostgreSQL gratuito do próprio Render | Expira 30 dias após a criação; o Neon continua de graça |
 
-### Banco no Neon: um projeto, um banco por aplicação
+### Banco no Neon: um projeto só para este app
 
-Use **um único projeto no Neon** (por exemplo `portfolio-ser-mvp`) com **um banco por aplicação** (`doe_sangue`, `feedback_widget`, `be_the_hero`...). Assim você não esbarra no limite de projetos do plano gratuito, administra tudo num só painel e cada aplicação fica isolada no próprio banco. Os bancos do projeto dividem a cota de armazenamento e de computação.
+Crie **um projeto no Neon só para este app** (`feedback-widget`), com o usuário e o banco que já vêm nele. Os usuários criados no painel do Neon são administradores: leem e gravam em todos os bancos do mesmo projeto ([Neon, roles](https://neon.com/docs/manage/roles)). Com vários apps num projeto, a senha de um abriria os dados dos outros. O plano gratuito aceita 100 projetos, cada um com 1 GB e 100 horas de computação por mês ([Neon, planos](https://neon.com/docs/introduction/plans), lido em 27/12/2026).
 
 ### O que foi ajustado para produção
 
@@ -72,8 +72,8 @@ Conferido e mantido: o build da API roda `npm ci && npm run build && npm run mig
 
 - A API dorme após 15 min sem acesso e leva cerca de 1 min para acordar. O widget desiste depois de 20 s, então **o primeiro envio depois de a API dormir pode mostrar "Sem conexão com o servidor"**; o segundo funciona. Antes de uma demonstração, abra `/health` da API.
 - O site estático não dorme.
-- As 750 horas mensais do Render são da conta inteira. O Neon suspende o banco após 5 min parado (acorda em ~1 s) e oferece 0,5 GB por projeto (limites em neon.com/pricing).
-- A captura de tela é gravada como texto base64 no banco, até 4 MB por feedback. Esses 0,5 GB são **divididos com os outros bancos do projeto no Neon**.
+- As 750 horas mensais do Render são da conta inteira. O Neon suspende o banco após 5 min parado (acorda em ~1 s) e oferece 1 GB por projeto (limites em neon.com/pricing).
+- A captura de tela é gravada como texto base64 no banco, até 4 MB por feedback. O projeto do Neon é só deste app, com 1 GB.
 - O Mailtrap gratuito é uma caixa de testes com cota mensal de e-mails: serve para demonstração, não para avisar clientes reais.
 
 ### Segurança e LGPD
@@ -94,11 +94,10 @@ Conferido e mantido: o build da API roda `npm ci && npm run build && npm run mig
 ### Etapa 1 · Criar o banco no Neon
 
 1. Entrar em **neon.com** com a conta do GitHub.
-2. Se ainda não existir, **New Project**: nome `portfolio-ser-mvp`, região **AWS US West 2 (Oregon)** (a mesma região padrão do Render). Os outros projetos do portfólio usam este mesmo projeto.
-3. **Branches → main → aba Roles → New role**: nome `feedback_widget_app` (um usuário por aplicação, como manda a base de engenharia; senha gerada pelo Neon, só letras e números).
-4. **Branches → main → aba Databases → New database**: nome `feedback_widget`, dono `feedback_widget_app`. Assim a senha desta aplicação só abre este banco.
-5. No **Project Dashboard**, botão **Connect**: Branch `main`, Database `feedback_widget`, Role `feedback_widget_app`, **Connection pooling desligado** (conexão direta: é a opção mais segura para o Prisma Migrate e sobra para o volume de uma demonstração) e copiar a string.
-6. Conferir o formato: `postgresql://feedback_widget_app:SENHA@ep-xxxx.us-west-2.aws.neon.tech/feedback_widget?sslmode=require`. Se vier `&channel_binding=require` no final, remova; o `?sslmode=require` tem que ficar.
+2. **New Project**: nome `feedback-widget`, região **AWS US West 2 (Oregon)**, a mesma padrão do Render. Não use um projeto que já tenha outro app.
+3. No projeto, botão **Connect**: desligar **Connection pooling** (conexão direta: é a opção mais segura para o Prisma Migrate e sobra para o volume de uma demonstração) e copiar a string inteira, como veio.
+4. Conferir o formato: `postgresql://USUARIO:SENHA@ep-xxxx.us-west-2.aws.neon.tech/BANCO?sslmode=require&channel_binding=require`. O `sslmode=require` tem que ficar.
+5. Guardar a string no gerenciador de senhas. Ela vai só no painel do Render: não cole em issue, commit ou chat.
 
 ### Etapa 2 · Validar localmente (Git Bash)
 
@@ -133,7 +132,7 @@ O workflow `.github/workflows/ci.yml` roda os jobs `server`, `web` e `e2e` em to
 3. Escolher **Problema**, escrever um comentário, tirar a captura e enviar: aparece a tela de agradecimento.
 4. `/health` da API passa a mostrar `"feedbacksLast7Days":1`.
 5. O e-mail "Novo feedback: Problema" chega na caixa do Mailtrap.
-6. No **SQL Editor** do Neon (banco `feedback_widget`): `SELECT type, comment, "createdAt", length(screenshot) FROM feedbacks;` mostra o registro.
+6. No **SQL Editor** do projeto `feedback-widget` no Neon: `SELECT type, comment, "createdAt", length(screenshot) FROM feedbacks;` mostra o registro.
 7. Apagar o teste: `DELETE FROM feedbacks;`.
 
 ### Etapa 6 · Fechar
