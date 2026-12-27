@@ -97,7 +97,7 @@ Conferido e mantido: o build da API roda `npm ci && npm run build && npm run mig
 2. **New Project**: nome `feedback-widget`, região **AWS US West 2 (Oregon)**, a mesma padrão do Render. Não use um projeto que já tenha outro app.
 3. No projeto, botão **Connect**: desligar **Connection pooling** (conexão direta: é a opção mais segura para o Prisma Migrate e sobra para o volume de uma demonstração) e copiar a string inteira, como veio.
 4. Conferir o formato: `postgresql://USUARIO:SENHA@ep-xxxx.us-west-2.aws.neon.tech/BANCO?sslmode=require&channel_binding=require`. O `sslmode=require` tem que ficar.
-5. Guardar a string no gerenciador de senhas. Ela vai só no painel do Render: não cole em issue, commit ou chat.
+5. Guardar a string no gerenciador de senhas. Ela vai só no painel do Render e, para testar no computador, no `server/.env`: não cole em issue, commit ou chat.
 
 ### Etapa 2 · Validar localmente (Git Bash)
 
@@ -123,7 +123,7 @@ O workflow `.github/workflows/ci.yml` roda os jobs `server`, `web` e `e2e` em to
    - `MAIL_USER` e `MAIL_PASS` = credenciais novas do Mailtrap (Etapa 0)
    - `MAIL_TO` = e-mail que recebe os avisos
 4. Conferir `feedback-widget-api` (Free) e `feedback-widget-web` (Static) e clicar em **Apply**.
-5. Nos **Logs** da API, esperar `All migrations have been successfully applied` (ou `No pending migrations to apply`) no build e `HTTP server running on port 10000` na subida (4 a 7 min).
+5. Nos **Logs** da API, esperar `All migrations have been successfully applied` (ou `No pending migrations to apply`) no build e `HTTP server running on port 10000` na subida (4 a 7 min). Se o build parar no `migrate` com erro de conexão, apague só o `&channel_binding=require` do fim de `DATABASE_URL` e faça outro deploy. O `sslmode=require` fica.
 
 ### Etapa 5 · Conferir no ar
 
