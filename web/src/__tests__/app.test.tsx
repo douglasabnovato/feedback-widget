@@ -13,6 +13,13 @@ describe("App", () => {
     expect(screen.getByRole("button", { name: "Abrir formulário de feedback" })).toBeTruthy();
   });
 
+  it("explica o widget: passos, código para o site e indicação do botão", () => {
+    render(<App />);
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(screen.getByLabelText("Código para colar no site").textContent).toContain("data-api-url");
+    expect(screen.getByText(/Teste agora no botão roxo/)).toBeTruthy();
+  });
+
   it("não mostra o aviso quando a página roda no próprio computador", () => {
     render(<App />);
     expect(screen.queryByText(/não tem servidor publicado/)).toBeNull();

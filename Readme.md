@@ -2,44 +2,31 @@
 	🚧 Feedback Widget 🚀
 </h3> 
 
-<h1 align="center">
-    <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/template-1-completo.jpg" />
-</h1>
+<p align="center">
+  <img alt="Página do Feedget no computador: o título, as três etapas de uso, a linha de código para instalar e o botão roxo no canto da tela" src="./docs/imagens/tela-computador-2026-12-26.png" width="620">
+  <img alt="A mesma página no celular, com as etapas empilhadas e o botão roxo no canto" src="./docs/imagens/tela-celular-2026-12-26.png" width="190">
+</p>
+<p align="center"><sub>Capturas de 26/12/2026, da versão deste README rodando no computador, em 1366 px e 375 px.</sub></p>
 
 Desafios da trilha Impulse 💜 da NLW 8 Return da Rocketseat.
 
-## Estado e próximos passos (ciclo de 10/11/2026)
+> **A versão atual ainda não está no ar.** O endereço https://nlw-8-impulse-nu.vercel.app/ mostra uma versão antiga, de 2022. Para ver a atual, rode no computador.
 
-**No ar:** https://nlw-8-impulse-nu.vercel.app/ respondeu 200 em 10/11/2026, mas é um build de 2022, de outro projeto da Vercel. O projeto novo (`feedback-widget-lfke`) falha em todo deploy por configuração (#11). A API não está publicada (#3), então o envio pela demo falha.
-
-**O que foi feito neste ciclo** (PR #24)
-- Medição de uso sem cookie (GoatCounter, código `douglasabnovato`): só no build de produção fora de localhost, com o evento `enviar-feedback`. Falta a conta (#15).
-- Meta da hipótese decidida no ciclo (D1) e `main` exigindo os jobs `server` e `web` do CI (D3). Critérios: 9 de 12 atendidos.
-- Diagnóstico da Vercel na #11: a falha vem antes da instalação, então o conserto é no painel.
-- Antes (ciclo de 09/11): o formulário abre como diálogo, com foco dentro dele e Esc só no widget (#18); LCP local mediano de 1,63 s.
-
-**O que queremos fazer**
-- #3 Publicar a API e o banco no Render e no Neon (responsável; Blueprint pronto).
-- #11 Corrigir o deploy da Vercel (responsável; passo a passo na issue).
-- #15 Criar a conta do GoatCounter (responsável).
-- #13 Medir LCP e acessibilidade da demo publicada, depois da #11.
-- #25 Validar com uma pessoa de fora.
-
-**Onde está a documentação**
-- Estado dos critérios: [`docs/MVP.md`](docs/MVP.md)
-- Plano do ciclo: [`docs/PLANO-DE-ACAO.md`](docs/PLANO-DE-ACAO.md)
+Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/feedback-widget/issues). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md).
 
 ### ✅ Estado atual (v2)
 
-- Widget em português, acessível (axe 0 violações), com mensagens de erro e captura só da área visível.
+- Widget em português, acessível (axe sem violações no teste `e2e`), com mensagens de erro, contador de caracteres e captura só da área visível.
 - API Express 5 + TypeScript: validação com zod, escape do HTML do e-mail, CORS por lista, limite de 5 envios/min e de 4 MB por captura.
 - Credenciais SMTP e banco via `.env` (veja `server/.env.example`); sem SMTP a API registra no console, sem banco usa memória.
-- 35 testes (10 Jest na API, 15 Vitest no web e 10 Playwright do script único).
+- 43 testes (10 Jest na API, 20 Vitest no web, 10 Playwright do script único e 3 Playwright do fluxo da demo com a API real).
 
 ```sh
-cd server && cp .env.example .env && npm install && npx prisma generate && npm run dev   # :3333
-cd web && cp .env.example .env && npm install && npm run dev                           # :5173
+cd server && cp .env.example .env && npm ci && npx prisma generate && npm run dev   # :3333
+cd web && cp .env.example .env && npm ci && npm run dev                           # :5173
 ```
+
+Testes: `cd server && npm test`; `cd web && npm test`; `npm run build:widget && npm run test:widget` (script único); `npm run test:e2e` (sobe a API e a demo sozinho, nas portas 3391 e 4391). Os dois últimos pedem `npx playwright install chromium` uma vez; o `test:e2e` também pede `npm ci && npx prisma generate` em `server`, porque sobe a API com `tsx`.
 
 ### 🧩 Instalar o widget em outro site
 
@@ -53,7 +40,7 @@ O widget roda em um Shadow DOM, sem alterar os estilos da página. O domínio do
 
 ### 🌐 Em produção
 
-- Site: https://nlw-8-impulse-nu.vercel.app/ (build antigo; o deploy da Vercel falha desde 28/09, #11)
+- Site: https://nlw-8-impulse-nu.vercel.app/ (build de 2022; o deploy da Vercel falha desde 28/09, #11)
 - API e widget no Render: ainda não publicados; o `render.yaml` está pronto.
 - Hospedagem gratuita: Render (API + site estático no mesmo `render.yaml`) com PostgreSQL no Neon, publicada a cada push na `main`.
 - Passo a passo completo (Mailtrap, Neon, Render, CI e conferência): [docs/DEPLOY.md](docs/DEPLOY.md).
@@ -153,22 +140,6 @@ Documentação: [docs/ANALISE.md](docs/ANALISE.md) · [docs/ARQUITETURA.md](docs
 
 - texto da aplicação em inglês
 
-### 💻 Próximo passo
-
-- fazer o translate da aplicação: português inglês
-- responsividade de forma fluída
-- tema dark e light
-- melhorar o html do e-mail
-- dashboard dos feedbacks com autenticação usando firebase/oAuth
-- validação de campos e erros
-
 ---  
 
 Feito com ❤️ por Douglas A B Novato 👋🏽 [Entre em contato!](https://www.linkedin.com/in/douglasabnovato/)
-
-## Próximos passos do responsável
-
-- Ver o log da Vercel e conferir o Root Directory, que pode precisar ser `web`.
-- Publicar a API e o widget com o `render.yaml`.
-
-Acompanhamento nas issues #3, #11, #12 e #15.
