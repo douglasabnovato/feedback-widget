@@ -19,7 +19,7 @@ Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issue
 - Widget em português, acessível (axe sem violações no teste `e2e`), com mensagens de erro, contador de caracteres e captura só da área visível.
 - API Express 5 + TypeScript: validação com zod, escape do HTML do e-mail, CORS por lista, limite de 5 envios/min e de 4 MB por captura.
 - Credenciais SMTP e banco via `.env` (veja `server/.env.example`); sem SMTP a API registra no console, sem banco usa memória.
-- 43 testes (10 Jest na API, 20 Vitest no web, 10 Playwright do script único e 3 Playwright do fluxo da demo com a API real).
+- Testes com Jest na API, Vitest no web e Playwright no script único e no fluxo da demo com a API real.
 
 ```sh
 cd server && cp .env.example .env && npm ci && npx prisma generate && npm run dev   # :3333
@@ -88,7 +88,7 @@ Documentação: [docs/ANALISE.md](docs/ANALISE.md) · [docs/ARQUITETURA.md](docs
 
 ---
 
-- A seguir temos as ferramentas que compõem essa aplicação. O mailtrap responsável por enviar por e-mail as informações do feedback. Na versão original, o vercel hospedava o front e o railway, o banco de dados e o backend; hoje tudo roda no Render com o banco no Neon (veja [docs/DEPLOY.md](docs/DEPLOY.md)).
+- A seguir temos as ferramentas que compõem essa aplicação. O mailtrap responsável por enviar por e-mail as informações do feedback. Na versão original, o vercel hospedava o front e o railway, o banco de dados e o backend; hoje o `render.yaml` prepara a API e o site para o Render, com o banco no Neon, ainda sem publicação (veja [docs/DEPLOY.md](docs/DEPLOY.md)).
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
   <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/tools-1-mailtrap.jpg" width="400px"/>
   <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/tools-2-vercel.jpg"  width="400px"/>
@@ -138,7 +138,7 @@ Documentação: [docs/ANALISE.md](docs/ANALISE.md) · [docs/ARQUITETURA.md](docs
 
 ---
 
-- texto da aplicação em inglês
+- texto da aplicação em português
 
 ---  
 
