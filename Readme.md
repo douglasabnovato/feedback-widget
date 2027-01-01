@@ -53,17 +53,17 @@ Documentação: [docs/ANALISE.md](docs/ANALISE.md) · [docs/ARQUITETURA.md](docs
 
 - Inspiração do projeto desenvolvido no Bootcamp NLW-8 Return na trilha Impulse da Rocketseat.
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/NLW-return-bootcamp.jpg" width="400px"/>
-  <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/NLW-return-desktop.png"  width="400px"/>
-  <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/NLW-return-mobile.png"  height="400px"/>
+  <img alt="Página do evento NLW Return no navegador: o vídeo Mission: Impulse, Stage 1, e a lista de aulas por dia" title="#Feedback Widget" src="./.github/NLW-return-bootcamp.jpg" width="400px"/>
+  <img alt="Arte do NLW Return para computador: capacete de astronauta e a seta do logotipo em fundo roxo" title="#Feedback Widget" src="./.github/NLW-return-desktop.png"  width="400px"/>
+  <img alt="Arte do NLW Return para celular: capacete de astronauta e a seta do logotipo em fundo roxo" title="#Feedback Widget" src="./.github/NLW-return-mobile.png"  height="400px"/>
 </p>
 - Desenvolver um widget para capturar feedback.
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/template-2-feedback-widget.jpg"  width="400px"/>
+  <img alt="Desenho do botão do widget em dois estados: só o ícone de balão e o ícone com a palavra Feedback" title="#Feedback Widget" src="./.github/template-2-feedback-widget.jpg"  width="400px"/>
 </p>
 - Utilizar o template do layout a seguir para construir.
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/template-1-completo.jpg" width="400px"/>
+  <img alt="Desenho das telas do widget: a escolha entre Problema, Ideia e Outro, o campo de texto de cada tipo vazio e preenchido e o agradecimento no fim" title="#Feedback Widget" src="./.github/template-1-completo.jpg" width="400px"/>
 </p>
 - Seguir o paradigma mobile first para desenvolver o layout.
 
@@ -90,10 +90,10 @@ Documentação: [docs/ANALISE.md](docs/ANALISE.md) · [docs/ARQUITETURA.md](docs
 
 - A seguir temos as ferramentas que compõem essa aplicação. O mailtrap responsável por enviar por e-mail as informações do feedback. Na versão original, o vercel hospedava o front e o railway, o banco de dados e o backend; hoje o `render.yaml` prepara a API e o site para o Render, com o banco no Neon, ainda sem publicação (veja [docs/DEPLOY.md](docs/DEPLOY.md)).
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/tools-1-mailtrap.jpg" width="400px"/>
-  <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/tools-2-vercel.jpg"  width="400px"/>
-  <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/tools-3-railway.jpg"  height="400px"/>
-  <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/tools-4-vercel.jpg"  height="400px"/>
+  <img alt="Mailtrap com a mensagem Novo feedback aberta: o tipo, o comentário e a captura de tela enviada pelo widget" title="#Feedback Widget" src="./.github/tools-1-mailtrap.jpg" width="400px"/>
+  <img alt="Widget publicado na Vercel: a janela Leave yours Feedback com as opções Problem, Idea e Other no canto da página" title="#Feedback Widget" src="./.github/tools-2-vercel.jpg"  width="400px"/>
+  <img alt="Railway com o banco PostgreSQL aberto na tabela Feedbacks, com dois registros" title="#Feedback Widget" src="./.github/tools-3-railway.jpg"  height="400px"/>
+  <img alt="Vercel com a publicação do projeto pronta: a miniatura da página, o endereço e as etapas concluídas" title="#Feedback Widget" src="./.github/tools-4-vercel.jpg"  height="400px"/>
 </p>
 
 ### 🛠 Construindo
@@ -123,15 +123,15 @@ Documentação: [docs/ANALISE.md](docs/ANALISE.md) · [docs/ARQUITETURA.md](docs
 - Construindo a aplicação em versões.
 - versão 2
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/modo-2-1.jpg" width="400px"/>
+  <img alt="Botão roxo do widget, só com o ícone de balão, no canto da página escura" title="#Feedback Widget" src="./.github/modo-2-1.jpg" width="400px"/>
   <img alt="Hover no widget mostra o texto feedback" title="#Feedback Widget" src="./.github/modo-2-2.jpg" width="400px"/>
   <img alt="O widget mostra os tipos de feedback possíveis" title="#Feedback Widget" src="./.github/modo-2-3.jpg" width="400px"/>
-  <img alt="Dentro do widget para escrever e printar tela" title="#Feedback Widget" src="./.github/modo-2-4.jpg" width="400px"/>
+  <img alt="Janela do widget no tipo Idea: o campo para contar os detalhes, o botão de câmera para a captura de tela e o botão Enviar Feedback" title="#Feedback Widget" src="./.github/modo-2-4.jpg" width="400px"/>
 </p>
 - versão 0, versão 1
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/modo-0.jpg" width="400px"/>
-  <img alt="Um widget para deixar feedback" title="#Feedback Widget" src="./.github/modo-1.png" width="400px"/>
+  <img alt="Primeira versão da página: fundo branco com um texto curto no canto de cima" title="#Feedback Widget" src="./.github/modo-0.jpg" width="400px"/>
+  <img alt="Versão seguinte da página: o texto Hello World e o botão roxo Feedback, em fundo branco" title="#Feedback Widget" src="./.github/modo-1.png" width="400px"/>
 </p>
 
 ### 🧭 Adicionado
